@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshPicks - Wears</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1528825871115-3581a5387919?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .prev-btn {
+            left: 10px;
+        }
+
+        .next-btn {
+            right: 10px;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <nav class="bg-white shadow-md fixed w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-green-600">FreshPicks</h1>
+                </div>
+                <div class="flex items-center md:hidden">
+                    <button id="nav-toggle" class="text-gray-700 hover:text-green-600 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="nav-menu"
+                    class="hidden md:flex md:items-center md:space-x-4 absolute md:static top-16 left-0 w-full md:w-auto bg-white md:bg-transparent shadow-md md:shadow-none">
+                    <div class="flex flex-col md:flex-row md:space-x-4 p-4 md:p-0">
+                        <a href="index.html#products" class="text-gray-700 hover:text-green-600 py-2 md:py-0">Shop</a>
+                        <a href="wears.html" class="text-gray-700 hover:text-green-600 py-2 md:py-0">Wears</a>
+                        <a href="appliances.html" class="text-gray-700 hover:text-green-600 py-2 md:py-0">Home
+                            Appliances</a>
+                        <a href="index.html#contact" class="text-gray-700 hover:text-green-600 py-2 md:py-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="wears-slider" class="slider">
+        <div class="slide" style="background-image: url('banner2.webp');">
+            <div class="bg-black bg-opacity-50 p-8 rounded-lg text-center text-white">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Elevate Your Wardrobe</h2>
+                <p class="text-lg md:text-xl">Shop our premium wears with unbeatable style.</p>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('wears banner.webp');">
+            <div class="bg-black bg-opacity-50 p-8 rounded-lg text-center text-white">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Fashion Meets Comfort</h2>
+                <p class="text-lg md:text-xl">Explore our curated collection of wears today!</p>
+            </div>
+        </div>
+        <button class="slider-btn prev-btn">❮</button>
+        <button class="slider-btn next-btn">❯</button>
+    </section>
+
+    <section id="wears" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">Our Wears</h2>
+            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="T shirt.webp" alt="T-Shirt" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Classic T-Shirt</h3>
+                        <p class="text-gray-600">₦5000.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-tshirt">
+                            <button onclick="addToCart('Classic T-Shirt', 5000.00, 'tshirt')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="Denim Jeans.webp" alt="Jeans" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Denim Jeans</h3>
+                        <p class="text-gray-600">₦8000.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-jeans">
+                            <button onclick="addToCart('Denim Jeans', 8000.00, 'jeans')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="Leather Jacket.webp" alt="Jacket" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Leather Jacket</h3>
+                        <p class="text-gray-600">₦15000.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-jacket">
+                            <button onclick="addToCart('Leather Jacket', 15000.00, 'jacket')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="sneakers.webp" alt="Sneakers" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Casual Sneakers</h3>
+                        <p class="text-gray-600">₦10000.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-sneakers">
+                            <button onclick="addToCart('Casual Sneakers', 10000.00, 'sneakers')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="Cozy Hoodie.webp" alt="Hoodie" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Cozy Hoodie</h3>
+                        <p class="text-gray-600">₦7000.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-hoodie">
+                            <button onclick="addToCart('Cozy Hoodie', 7000.00, 'hoodie')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="Dress Shirt.webp" alt="Dress Shirt" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Dress Shirt</h3>
+                        <p class="text-gray-600">₦6000.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-dressshirt">
+                            <button onclick="addToCart('Dress Shirt', 6000.00, 'dressshirt')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="Polo Shirt.webp" alt="Polo Shirt" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Polo Shirt</h3>
+                        <p class="text-gray-600">₦5500.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-poloshirt">
+                            <button onclick="addToCart('Polo Shirt', 5500.00, 'poloshirt')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="Warm Sweater.webp" alt="Sweater" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Warm Sweater</h3>
+                        <p class="text-gray-600">₦9000.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-sweater">
+                            <button onclick="addToCart('Warm Sweater', 9000.00, 'sweater')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="Casual Shorts.webp" alt="Shorts" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Casual Shorts</h3>
+                        <p class="text-gray-600">₦4500.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-shorts">
+                            <button onclick="addToCart('Casual Shorts', 4500.00, 'shorts')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="Baseball Cap.webp" alt="Cap" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Baseball Cap</h3>
+                        <p class="text-gray-600">₦3000.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-cap">
+                            <button onclick="addToCart('Baseball Cap', 3000.00, 'cap')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="Dress Shirt.webp" alt="Dress" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Elegant Dress</h3>
+                        <p class="text-gray-600">₦11000.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-dress">
+                            <button onclick="addToCart('Elegant Dress', 11000.00, 'dress')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden">
+                    <img src="Silk Scarf.webp" alt="Scarf" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Silk Scarf</h3>
+                        <p class="text-gray-600">₦3500.00/unit</p>
+                        <div class="mt-4 flex items-center">
+                            <input type="number" min="1" value="1" class="w-16 p-1 border rounded mr-2"
+                                id="quantity-scarf">
+                            <button onclick="addToCart('Silk Scarf', 3500.00, 'scarf')"
+                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section id="contact-wears" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">Complete Your Purchase</h2>
+                <div class="max-w-lg mx-auto">
+                    <p class="text-lg text-gray-600 text-center mb-4">We deliver to Owerri, Imo State. Select your
+                        location and contact us via Email or WhatsApp to place your order or send us a message.</p>
+                    <div class="mb-4">
+                        <label for="location-wears" class="block text-gray-600 mb-2">Select Your Location:</label>
+                        <select id="location-wears" class="w-full p-2 border rounded">
+                            <option value="" disabled selected>Select your location</option>
+                            <option value="Ikenegbu">Ikenegbu</option>
+                            <option value="New Owerri">New Owerri</option>
+                            <option value="Orji">Orji</option>
+                            <option value="Egbu">Egbu</option>
+                            <option value="Emekuku">Emekuku</option>
+                            <option value="Naze">Naze</option>
+                            <option value="Nekede">Nekede</option>
+                            <option value="Ulakwo">Ulakwo</option>
+                            <option value="Ihitta">Ihitta</option>
+                            <option value="Umuodu">Umuodu</option>
+                            <option value="Umuoyima">Umuoyima</option>
+                            <option value="Umuororonjo">Umuororonjo</option>
+                            <option value="Amawom">Amawom</option>
+                            <option value="Umunahu">Umunahu</option>
+                            <option value="Avu">Avu</option>
+                            <option value="Oforola">Oforola</option>
+                            <option value="Umuguma">Umuguma</option>
+                            <option value="Okuku">Okuku</option>
+                            <option value="Emeabiam">Emeabiam</option>
+                            <option value="Obinze">Obinze</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="contact-method-wears" class="block text-gray-600 mb-2">Choose Contact
+                            Method:</label>
+                        <select id="contact-method-wears" class="w-full p-2 border rounded">
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="email">Email</option>
+                        </select>
+                    </div>
+                    <button onclick="proceedToContact('wears')"
+                        class="bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700 w-full block text-center">Proceed
+                        to Contact</button>
+                </div>
+            </div>
+        </section>
+        <footer class="bg-gray-800 text-white py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-row justify-center space-x-4 mb-4">
+                    <a href="index.html#products" class="text-gray-300 hover:text-white">Shop</a>
+                    <a href="wears.html" class="text-gray-300 hover:text-white">Wears</a>
+                    <a href="appliances.html" class="text-gray-300 hover:text-white">Home Appliances</a>
+                </div>
+                <div class="flex flex-row justify-center space-x-4 mb-4">
+                    <button onclick="togglePolicy('terms-wears')" class="text-gray-300 hover:text-white">Terms</button>
+                    <button onclick="togglePolicy('cookies-wears')"
+                        class="text-gray-300 hover:text-white">Cookies</button>
+                    <button onclick="togglePolicy('privacy-wears')" class="text-gray-300 hover:text-white">Privacy
+                        Policy</button>
+                    <button onclick="togglePolicy('faq-wears')" class="text-gray-300 hover:text-white">FAQ</button>
+                </div>
+                <div id="terms-wears" class="hidden mt-4 text-gray-300">
+                    <h3 class="text-lg font-semibold">Terms of Service</h3>
+                    <p>Welcome to FreshPicks. By using our website, you agree to these terms. We provide fresh fruits
+                        sourced from local farms in Owerri, Imo State. All purchases are subject to availability.
+                        Payments
+                        are processed securely, and we do not store payment information. You agree to provide accurate
+                        contact and delivery information. FreshPicks reserves the right to modify these terms at any
+                        time.
+                        For any disputes, contact us at orders@anikpefidelis21@gmail.com.</p>
+                </div>
+                <div id="cookies-wears" class="hidden mt-4 text-gray-300">
+                    <h3 class="text-lg font-semibold">Cookies Policy</h3>
+                    <p>FreshPicks uses cookies to enhance your browsing experience. Cookies help us track your cart and
+                        preferences. We use essential cookies for website functionality and may use analytics cookies to
+                        improve our services. By using our site, you consent to our use of cookies. You can manage
+                        cookie
+                        preferences in your browser settings. For more information, contact us at
+                        orders@anikpefidelis21@gmail.com.</p>
+                </div>
+                <div id="privacy-wears" class="hidden mt-4 text-gray-300">
+                    <h3 class="text-lg font-semibold">Privacy Policy</h3>
+                    <p>At FreshPicks, we value your privacy. We collect only necessary information, such as your name,
+                        contact details and delivery address to process orders. We do not share your information with
+                        third parties except as required for delivery or legal purposes. Your data is stored securely
+                        and
+                        retained only as long as necessary. You may request data deletion by contacting us at
+                        orders@anikpefidelis21@gmail.com.</p>
+                </div>
+                <div id="faq-wears" class="hidden mt-4 text-gray-300">
+                    <h3 class="text-lg font-semibold">Frequently Asked Questions</h3>
+                    <p><strong>How do I place an order?</strong> Add items to your cart, select a contact method
+                        (WhatsApp
+                        or Email), and proceed to contact us to finalize your order.</p>
+                    <p><strong>Where do you deliver?</strong> We currently deliver within Owerri, Imo State.</p>
+                    <p><strong>What payment methods are available?</strong> Payment details will be provided via
+                        WhatsApp or
+                        Email upon order confirmation.</p>
+                    <p><strong>Can I modify my order?</strong> Modifications can be made before the order is confirmed.
+                        Contact us at orders@anikpefidelis21@gmail.com for assistance.</p>
+                    <p><strong>What if I receive damaged fruits?</strong> Please contact us within 24 hours of delivery
+                        at
+                        orders@anikpefidelis21@gmail.com, and we will arrange a replacement or refund.</p>
+                </div>
+                <p class="text-center mt-4">&copy; 2025 FreshPicks. All rights reserved.</p>
+            </div>
+        </footer>
+    </section>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('hidden');
+        });
+
+        let cart = [];
+
+        function addToCart(itemName, price, itemId) {
+            const quantity = parseInt(document.getElementById(`quantity-${itemId}`).value);
+            if (quantity > 0) {
+                cart.push({ name: itemName, price: price, quantity: quantity });
+                alert(`${quantity} ${itemName} added to cart!`);
+            } else {
+                alert('Please select a valid quantity.');
+            }
+        }
+
+        function proceedToContact(section) {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add items before proceeding.');
+                return;
+            }
+
+            const location = document.getElementById(`location-${section}`).value;
+            if (!location) {
+                alert('Please select a location.');
+                return;
+            }
+
+            const contactMethod = document.getElementById(`contact-method-${section}`).value;
+            let orderDetails = 'Order Details:\n';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                orderDetails += `${item.quantity} x ${item.name} - ₦${itemTotal.toFixed(2)}\n`;
+                total += itemTotal;
+            });
+            orderDetails += `\nTotal: ₦${total.toFixed(2)}\nDelivery Location: ${location}, Owerri, Imo State`;
+
+            if (contactMethod === 'whatsapp') {
+                const whatsappUrl = `https://wa.me/9036531383?text=${encodeURIComponent("I'd like to place an order at FreshPicks.\n\n" + orderDetails)}`;
+                window.open(whatsappUrl, '_blank');
+            } else {
+                const emailUrl = `mailto:orders@anikpefidelis21@gmail.com?subject=FreshPicks Order&body=${encodeURIComponent(orderDetails)}`;
+                window.location.href = emailUrl;
+            }
+        }
+
+        function togglePolicy(policyId) {
+            const policies = ['terms-wears', 'cookies-wears', 'privacy-wears', 'faq-wears'];
+            policies.forEach(id => {
+                const element = document.getElementById(id);
+                if (id === policyId) {
+                    element.classList.toggle('hidden');
+                } else {
+                    element.classList.add('hidden');
+                }
+            });
+        }
+
+        // Slider functionality
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        document.querySelector('.next-btn').addEventListener('click', nextSlide);
+        document.querySelector('.prev-btn').addEventListener('click', prevSlide);
+
+        // Auto-slide every 3 seconds
+        setInterval(nextSlide, 5000);
+
+        // Initialize first slide
+        showSlide(currentSlide);
+    </script>
+</body>
+
+</html>
